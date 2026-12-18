@@ -25,7 +25,7 @@ In MATLAB R2026b and later, the Virtual Reality blocks of the benchmark (`VR Sin
 1. Install the BlueROV2 benchmark [1].
 2. Clone this repository:
    ```
-   git clone [TBD: repository URL]
+   git clone https://github.com/Lisa-tz/uuv-localization-sensor-models.git
    ```
 3. In MATLAB, run `setup_sensors` in the repository folder. It adds the required paths and checks that the benchmark is installed.
 
