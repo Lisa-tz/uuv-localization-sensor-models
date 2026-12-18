@@ -1,0 +1,22 @@
+# Simulink build caches and generated files
+slprj/
+*.slxc
+*.mexa64
+*.mexw64
+*.mexmaci64
+*.mexmaca64
+work/
+codegen/
+
+# Autosave and backup files
+*.autosave
+*.asv
+*.bak
+*.slx.r20*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local examples and test runs (not part of the release)
+examples/
