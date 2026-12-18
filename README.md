@@ -15,8 +15,10 @@ The models are designed for the open-source, experimentally validated BlueROV2 b
 
 ## Requirements
 
-- MATLAB and Simulink [TBD: release used for testing, e.g. R2024a]
-- The BlueROV2 benchmark simulator [1], version [TBD], from [TBD: link]
+- MATLAB and Simulink (tested with R2026b); no other toolboxes are needed
+- The BlueROV2 benchmark simulator [1], version 1.0.1 or 1.2.0, from https://github.com/ROV-Simulator/ROV-Simulator
+
+In MATLAB R2026b and later, the Virtual Reality blocks of the benchmark (`VR Sink` and two `VR Tracer` blocks) no longer exist and have to be deleted from `ROV_Simulation.slx`, together with the line in its InitFcn callback that sets the world file of `VR Sink`. On Linux and macOS, the Windows-style paths `"Dependencies\Workspaces\..."` in the model callbacks and in `Dependencies/Functions/NoiseSelection.m` have to be replaced, e.g. by `fullfile(fileparts(which("ROV_Simulation.slx")), "Dependencies", "Workspaces", "Sensors.mat")`.
 
 ## Installation
 
@@ -98,23 +100,13 @@ Common settings, defined in the workspace before `sensor_params` runs:
 
 ## Limitations
 
-- The USBL model is based on the manufacturer's specifications. [TBD: update after the USBL test]
+- The USBL model is parameterized from the manufacturer's specifications and has not yet been validated against recordings.
 - Sensor biases were identified from still recordings; the warm-up of the gyroscope bias after power-on is not modeled.
 - All parameters were identified in a pool at low speed (up to about 0.3 m/s).
 
-## How to cite
-
-If you use these models, please cite:
-
-> L. P. Magoti, S. Pedersen, M. von Benzon, "Validated Underwater Localization Sensor Models in MATLAB Simulink for UUV Automation," [TBD: venue, year].
-
-```bibtex
-[TBD]
-```
 
 ## License
 
-[TBD]
 
 ## Acknowledgment
 
