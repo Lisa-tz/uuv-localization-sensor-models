@@ -110,7 +110,7 @@ Common settings, defined in the workspace before `sensor_params` runs:
 
 ## Acknowledgment
 
-This work was supported by the ABBA project, funded by the Danish Energy Technology Development and Demonstration Programme (EUDP) under grant no.
+This work was supported by the ABBA project, funded by the Danish Energy Technology Development and Demonstration Programme (EUDP).
 
 ## References
 
