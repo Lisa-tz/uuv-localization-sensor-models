@@ -20,3 +20,10 @@ usbl_tx_wrt_uuv = [0; 0; -0.5; 0; 0; 0];   % transponder pose relative to the ve
 % vessel pose and are not part of this model.
 usbl_angle_sd = deg2rad(2);   % [rad] 1-sigma, bearing and elevation, independent of range
 usbl_range_sd = 0.1;          % [m] 1-sigma slant range (applied as time-of-flight noise)
+
+% Dropouts (M: 307 pings in water at 0.3-1.9 m slant range, 1 Hz: 33 missed = 10.7 %, in 19
+% outages of 1-5 pings, mean 1.74). A ping that is not part of an outage starts one with
+% probability p_start; the outage then lasts mean_len pings on average (geometric length).
+% A dropped ping gives no fix and does not increase the counter. Measured at short range
+% only; the dropout rate at longer range is not known. Set p_start = 0 to switch dropouts off.
+usbl_dropout = [0.065, 1.74];   % [p_start per ping, mean outage length in pings]
