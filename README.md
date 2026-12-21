@@ -100,7 +100,7 @@ Common settings, defined in the workspace before `sensor_params` runs:
 
 ## Limitations
 
-- The USBL model is parameterized from the manufacturer's specifications and has not yet been validated against recordings.
+- The USBL update rate and dropouts were measured at short range (0.3–1.9 m) only; the range and angular noise are taken from the manufacturer's specifications, with the range noise checked in water at 1 m.
 - Sensor biases were identified from still recordings; the warm-up of the gyroscope bias after power-on is not modeled.
 - All parameters were identified in a pool at low speed (up to about 0.3 m/s).
 

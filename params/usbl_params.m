@@ -9,15 +9,17 @@
 
 Ts_usbl_tick    = 0.01;                    % [s] block update step for the timing logic
 usbl_sound_speed = 1500;                   % [m/s]
-T_usbl          = 1;                       % [s] ping period (D: 1-5 Hz topside update rate; the conservative 1 Hz is used)
+T_usbl          = 1;                       % [s] ping period (M: 1.000 Hz in water; specified 1-5 Hz)
 usv_pose_w      = [0; 0; -0.5; 0; 0; 0];   % pose of the surface vessel in the world frame (A); assumed exactly known
 usbl_rx_wrt_usv = [0; 0; 0.5; 0; 0; 0];    % transceiver pose relative to the vessel (A): at the water surface
 usbl_tx_wrt_uuv = [0; 0; -0.5; 0; 0; 0];   % transponder pose relative to the vehicle origin, body FRD (A): 0.5 m above
 
 % Fix noise (D: Cerulean documentation, "Accuracy expectations": angular accuracy typically 2 deg
 % between the two units, which is distinct from the 0.1 deg angular resolution; slant range
-% resolution 0.1 m). Heading and position errors of the vessel (compass, GNSS) belong to the
-% vessel pose and are not part of this model.
+% resolution 0.1 m). In-water check at 1 m range (same pool): measured spread 0.054 m, below
+% this value (readings at the 0.1 m resolution); a constant range offset is not modeled.
+% Heading and position errors of the vessel (compass, GNSS) belong to the vessel pose and are
+% not part of this model.
 usbl_angle_sd = deg2rad(2);   % [rad] 1-sigma, bearing and elevation, independent of range
 usbl_range_sd = 0.1;          % [m] 1-sigma slant range (applied as time-of-flight noise)
 
