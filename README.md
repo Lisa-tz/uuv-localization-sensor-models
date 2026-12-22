@@ -76,6 +76,7 @@ Each output is a time series `S.<name>.t`, `S.<name>.d`. Sensors with irregular 
 | Output | Columns of `d` | Rate |
 |---|---|---|
 | `dvl` | vx vy vz in the body frame (m/s, NaN when flagged invalid), counter | 3–15 Hz, depends on altitude |
+| `dvl_cov` | covariance of the `dvl` velocity, xx yy zz xy xz yz ((m/s)², NaN when `dvl` is invalid), counter | as `dvl` |
 | `dvl_ranges` | slant range of each of the four beams (m) | with each ping |
 | `imu` | specific force ax ay az at the IMU position (m/s²), angular rate ωx ωy ωz (rad/s), counter | 17.2 Hz |
 | `ahrs_rp` | roll, pitch (rad), counter | 17.2 Hz |
@@ -84,6 +85,8 @@ Each output is a time series `S.<name>.t`, `S.<name>.d`. Sensors with irregular 
 | `usbl_ned` | the same fix converted to the transponder position in the world frame, NED (m), counter | as `usbl` |
 | `pressure_pa` | absolute pressure (Pa) | 20 Hz |
 | `depth_m` | depth converted from pressure (m) | 20 Hz |
+
+The DVL velocity is the least-squares solution over the beams that hit the seabed (at least three); `dvl_cov` is the beam noise propagated through that solution and rotated into the body frame, so it grows and becomes correlated when a beam is lost.
 
 The specific force refers to the IMU position `imu_wrt_uuv` (`imu_params.m`, zero by default), so it includes the tangential and centripetal accelerations of the lever arm; an estimator that assumes the vehicle origin has to remove them.
 

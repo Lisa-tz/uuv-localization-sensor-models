@@ -6,7 +6,7 @@ function S = run_sensors(truth)
 %   Parameters come from sensor_params.m (base workspace; set sim_seed or override_*
 %   there first). Optional base variable sensor_overrides (char): code run after sensor_params,
 %   e.g. 'noise_imu(5:16) = 0;' to switch one error source off. Returns S.<output>.t / .d for every sensor output
-%   (dvl, dvl_ranges, imu, ahrs_rp, heading, usbl, pressure_pa, depth_m).
+%   (dvl, dvl_cov, dvl_ranges, imu, ahrs_rp, heading, usbl, pressure_pa, depth_m).
 M = 'sensor_replay';
 evalin('base', 'sensor_params;');
 if evalin('base', 'exist(''sensor_overrides'', ''var'')')   % optional: MATLAB code run after sensor_params (tests)
