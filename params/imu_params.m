@@ -1,12 +1,14 @@
 %% IMU_PARAMS  IMU and AHRS model (SYD Dynamics TM200).
 % The accelerometer and gyroscope measure specific force and angular rate in the body frame
-% (FRD) at the vehicle origin, with white noise, residual biases and thruster vibration. The
+% (FRD) at the IMU position (lever arm imu_wrt_uuv), with white noise, residual biases and thruster vibration. The
 % AHRS outputs roll and pitch from a complementary filter on the simulated IMU, and a heading
 % obtained by integrating the gyroscope (the TM200 is used without magnetometer).
 % Sources: D = datasheet, M = measured on our BlueROV2, A = assumed.
 
 Ts_imu_tick = 1/17.2;    % [s] sample time: 17.2 Hz, the output rate configured on our vehicle (M)
                          % (the noise is given as a density, so the per-sample std follows from the rate)
+imu_wrt_uuv = [0; 0; 0];   % [m] IMU position relative to the vehicle origin, body FRD; adds the lever-arm
+                           % accelerations w_dot x r + w x (w x r). To be measured on our vehicle (TBD)
 
 % noise_imu: noise densities and biases
 %  (1)     accelerometer white noise density [m/s^2/sqrt(Hz)] (M, static recordings of the installed sensor)
