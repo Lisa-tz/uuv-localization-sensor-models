@@ -77,13 +77,15 @@ Each output is a time series `S.<name>.t`, `S.<name>.d`. Sensors with irregular 
 |---|---|---|
 | `dvl` | vx vy vz in the body frame (m/s, NaN when flagged invalid), counter | 3–15 Hz, depends on altitude |
 | `dvl_ranges` | slant range of each of the four beams (m) | with each ping |
-| `imu` | specific force ax ay az (m/s²), angular rate ωx ωy ωz (rad/s), counter | 17.2 Hz |
+| `imu` | specific force ax ay az at the IMU position (m/s²), angular rate ωx ωy ωz (rad/s), counter | 17.2 Hz |
 | `ahrs_rp` | roll, pitch (rad), counter | 17.2 Hz |
 | `heading` | integrated heading (rad), counter | 17.2 Hz |
 | `usbl` | slant range (m), bearing (rad), elevation (rad) of the transponder in the transceiver frame, counter | 1 Hz, latency = travel time |
 | `usbl_ned` | the same fix converted to the transponder position in the world frame, NED (m), counter | as `usbl` |
 | `pressure_pa` | absolute pressure (Pa) | 20 Hz |
 | `depth_m` | depth converted from pressure (m) | 20 Hz |
+
+The specific force refers to the IMU position `imu_wrt_uuv` (`imu_params.m`, zero by default), so it includes the tangential and centripetal accelerations of the lever arm; an estimator that assumes the vehicle origin has to remove them.
 
 ## Parameters
 
