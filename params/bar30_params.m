@@ -7,8 +7,8 @@
 % thruster allocation, normalized so that pure surge or sway gives F_h = |X| or |Y|.
 % Sources: D = datasheet, M = measured on our BlueROV2, A = assumed.
 
-water_density  = 1025;     % [kg/m^3] seawater, for the pressure <-> depth conversion
-if exist('override_water_density', 'var'), water_density = override_water_density; end   % e.g. 997 for fresh water
+water_density  = 997;      % [kg/m^3] fresh water (our validation pool), for the pressure <-> depth conversion
+if exist('override_water_density', 'var'), water_density = override_water_density; end   % e.g. 1025 for seawater
 gravity        = 9.81;     % [m/s^2]
 atm_pressure   = 101325;   % [Pa]
 depth_noise_pa = 40;       % [Pa] pressure noise at rest (M: larger of two still recordings, 31 and 40 Pa;

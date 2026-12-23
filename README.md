@@ -101,7 +101,7 @@ Common settings, defined in the workspace before `sensor_params` runs:
 | `sim_seed` | noise realization (default 1) |
 | `override_seabed_depth` | mean seabed depth for the DVL (m, default 50) |
 | `override_roughness` | seabed roughness (m, default 1) |
-| `override_water_density` | water density for the depth sensor (kg/m³, default 1025; 997 for fresh water) |
+| `override_water_density` | water density for the depth sensor (kg/m³, default 997 for fresh water; 1025 for seawater) |
 
 ## Limitations
 
