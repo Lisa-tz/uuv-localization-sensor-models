@@ -88,7 +88,7 @@ Each output is a time series `S.<name>.t`, `S.<name>.d`. Sensors with irregular 
 
 The DVL velocity is the least-squares solution over the beams that hit the seabed (at least three); `dvl_cov` is the beam noise propagated through that solution, so it grows and becomes correlated when a beam is lost.
 
-Like the physical sensors, every output refers to the sensor's own position and axes, set by its mounting pose in `params/` (`dvl_wrt_uuv`, `imu_wrt_uuv`, `depth_wrt_uuv`, `usbl_tx_wrt_uuv`). The DVL velocity therefore includes the velocity ω × r of the DVL's lever arm in turns, and the specific force the tangential and centripetal accelerations of the IMU's lever arm (`imu_wrt_uuv` is zero by default). An estimator has to account for these poses, as on the real vehicle.
+Like the physical sensors, every output refers to the sensor's own position and axes, set by its mounting pose in `params/` (`dvl_wrt_uuv`, `imu_wrt_uuv`, `depth_wrt_uuv`, `usbl_tx_wrt_uuv`). The DVL velocity therefore includes the velocity ω × r of the DVL's lever arm in turns, and the specific force the tangential and centripetal accelerations of the IMU's lever arm (`imu_wrt_uuv`: 0.16 m forward on our vehicle). An estimator has to account for these poses, as on the real vehicle.
 
 ## Parameters
 

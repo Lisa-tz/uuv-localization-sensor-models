@@ -7,9 +7,10 @@
 
 Ts_imu_tick = 1/17.2;    % [s] sample time: 17.2 Hz, the output rate configured on our vehicle (M)
                          % (the noise is given as a density, so the per-sample std follows from the rate)
-imu_wrt_uuv = [0; 0; 0; 0; 0; 0];   % IMU pose relative to the vehicle origin, body FRD [m, rad]: position (adds the
-                                    % lever-arm accelerations w_dot x r + w x (w x r)) and mounting rotation roll, pitch,
-                                    % yaw (IMU axes -> body). Outputs are in IMU axes. To be measured on our vehicle (TBD)
+imu_wrt_uuv = [0.16; 0; 0; 0; 0; 0];   % IMU pose relative to the vehicle origin, body FRD [m, rad]: position (adds the
+                                       % lever-arm accelerations w_dot x r + w x (w x r)) and mounting rotation roll, pitch,
+                                       % yaw (IMU axes -> body). Outputs are in IMU axes. x = 0.16 m forward (M, 2026-12-23);
+                                       % y, z offsets and the mounting rotation not yet measured (0)
 
 % noise_imu: noise densities and biases
 %  (1)     accelerometer white noise density [m/s^2/sqrt(Hz)] (M, static recordings of the installed sensor)
