@@ -35,7 +35,7 @@ In MATLAB R2026b and later, the Virtual Reality blocks of the benchmark (`VR Sin
 setup_sensors
 truth = log_truth('ROV_Simulation');     % run the benchmark and log its true motion
 S = run_sensors(truth);                  % simulate all sensors on that motion
-plot(S.dvl.t, S.dvl.d(:, 1:3))           % DVL velocity in the body frame
+plot(S.dvl.t, S.dvl.d(:, 1:3))           % DVL velocity in the DVL frame
 ```
 
 `log_truth` runs the benchmark model unchanged (signal logging is switched on for this run only) and returns the true motion. `run_sensors` feeds that motion to the sensor models. Because the controller of the benchmark uses the true state, the vehicle motion does not depend on the sensors, so the same motion can be reused for any number of sensor configurations or noise realizations.
@@ -75,20 +75,20 @@ Each output is a time series `S.<name>.t`, `S.<name>.d`. Sensors with irregular 
 
 | Output | Columns of `d` | Rate |
 |---|---|---|
-| `dvl` | vx vy vz in the body frame (m/s, NaN when flagged invalid), counter | 3–15 Hz, depends on altitude |
-| `dvl_cov` | covariance of the `dvl` velocity, xx yy zz xy xz yz ((m/s)², NaN when `dvl` is invalid), counter | as `dvl` |
+| `dvl` | vx vy vz of the DVL in the DVL frame (m/s, NaN when flagged invalid), counter | 3–15 Hz, depends on altitude |
+| `dvl_cov` | covariance of the `dvl` velocity in the DVL frame, xx yy zz xy xz yz ((m/s)², NaN when `dvl` is invalid), counter | as `dvl` |
 | `dvl_ranges` | slant range of each of the four beams (m) | with each ping |
-| `imu` | specific force ax ay az at the IMU position (m/s²), angular rate ωx ωy ωz (rad/s), counter | 17.2 Hz |
-| `ahrs_rp` | roll, pitch (rad), counter | 17.2 Hz |
-| `heading` | integrated heading (rad), counter | 17.2 Hz |
+| `imu` | specific force ax ay az at the IMU position (m/s²) and angular rate ωx ωy ωz (rad/s), in the IMU frame, counter | 17.2 Hz |
+| `ahrs_rp` | roll, pitch of the IMU frame (rad), counter | 17.2 Hz |
+| `heading` | integrated heading of the IMU frame (rad), counter | 17.2 Hz |
 | `usbl` | slant range (m), bearing (rad), elevation (rad) of the transponder in the transceiver frame, counter | 1 Hz, latency = travel time |
-| `usbl_ned` | the same fix converted to the transponder position in the world frame, NED (m), counter | as `usbl` |
+| `usbl_ned` | conversion, not a sensor output: the same fix as the transponder position in the world frame, NED (m), counter | as `usbl` |
 | `pressure_pa` | absolute pressure (Pa) | 20 Hz |
-| `depth_m` | depth converted from pressure (m) | 20 Hz |
+| `depth_m` | conversion, not a sensor output: depth of the sensor port from the pressure (m) | 20 Hz |
 
-The DVL velocity is the least-squares solution over the beams that hit the seabed (at least three); `dvl_cov` is the beam noise propagated through that solution and rotated into the body frame, so it grows and becomes correlated when a beam is lost.
+The DVL velocity is the least-squares solution over the beams that hit the seabed (at least three); `dvl_cov` is the beam noise propagated through that solution, so it grows and becomes correlated when a beam is lost.
 
-The specific force refers to the IMU position `imu_wrt_uuv` (`imu_params.m`, zero by default), so it includes the tangential and centripetal accelerations of the lever arm; an estimator that assumes the vehicle origin has to remove them.
+Like the physical sensors, every output refers to the sensor's own position and axes, set by its mounting pose in `params/` (`dvl_wrt_uuv`, `imu_wrt_uuv`, `depth_wrt_uuv`, `usbl_tx_wrt_uuv`). The DVL velocity therefore includes the velocity ω × r of the DVL's lever arm in turns, and the specific force the tangential and centripetal accelerations of the IMU's lever arm (`imu_wrt_uuv` is zero by default). An estimator has to account for these poses, as on the real vehicle.
 
 ## Parameters
 
